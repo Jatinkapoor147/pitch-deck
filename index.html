@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FML. — OFTV Original Series Pitch Deck</title>
   <meta name="description" content="FML. is a scripted comedy series for OFTV — four episodes following creators whose real lives are a revolving door of spectacular disasters.">
   <meta property="og:title" content="FML. — An OFTV Original Series">
@@ -942,6 +942,268 @@
       .tc-holo { animation:none !important; }
       .s2-kw { transition:transform .01s !important; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       MOBILE — max-width: 768px
+       Each slide fills the full viewport and scrolls within its bounds.
+       Desktop 16:9 layout is preserved exactly above this breakpoint.
+       ═══════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* ── STRUCTURE: break 16:9, full-viewport scrollable slides ── */
+      .stage { padding: 0; align-items: stretch; }
+      .deck  { width: 100%; height: 100vh; height: 100dvh; }
+      .slide {
+        --mob-bot: calc(120px + env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding-bottom: var(--mob-bot);
+      }
+
+      /* Bottom scrim — content fades into the bg behind the nav so it
+         never clashes with the floating controls while scrolling. */
+      .stage::after {
+        content: "";
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        height: calc(112px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to top, var(--bg) 0%, var(--bg) 50%, transparent 100%);
+        z-index: 150;
+        pointer-events: none;
+      }
+
+      /* ── NAV & CHROME ── */
+      .nav-bar     { bottom: max(14px, env(safe-area-inset-bottom, 14px)); gap: 10px; }
+      .nbtn        { width: 44px; height: 44px; font-size: 16px; background: var(--surf2); border-color: rgba(255,255,255,0.14); }
+      .nctr        { min-width: 52px; font-size: 12px; }
+      .dots        { display: none; }
+      .deck-ticker { display: none; }
+      .slide-badge { font-size: 10px; top: 14px; right: 16px; }
+      .oftv-mark   { font-size: 11px; top: 14px; left: 16px; }
+
+      /* ── S01 · COVER ── */
+      #s1 .cover-body {
+        padding: clamp(56px,10vh,96px) 28px clamp(80px,14vh,120px);
+        gap: 0;
+      }
+      #s1 .cv-label  { font-size: 10px; letter-spacing: .28em; margin-bottom: 18px; }
+      #s1 .cv-logo   { font-size: clamp(96px, 30vw, 148px); }
+      #s1 .cv-tag    { font-size: clamp(13px, 4vw, 18px); margin-top: 16px; }
+      #s1 .cv-rule   { margin: 22px auto; }
+      #s1 .cv-names  { font-size: 11px; line-height: 2; }
+      #s1 .cv-platform {
+        position: relative; bottom: auto; left: auto;
+        margin-top: 28px; font-size: 11px;
+      }
+
+      /* ── S02 · THE IDEA ── */
+      #s2 { flex-direction: column; padding: 68px 24px var(--mob-bot); gap: 20px; align-items: flex-start; }
+      #s2 .s2-num   { display: none; }
+      #s2 .s2-col   { gap: 18px; }
+      .s2-krow      { gap: 6px; flex-wrap: wrap; }
+      .s2-kw        { font-size: clamp(36px, 11vw, 56px); }
+      #s2 .s2-body  { font-size: 15px; line-height: 1.75; }
+      #s2 .s2-chips { gap: 8px; flex-wrap: wrap; }
+
+      /* ── S03 · FORMAT ── */
+      #s3      { padding: 0 0 var(--mob-bot); gap: 0; justify-content: flex-start; }
+      .s3-wrap { padding: 68px 22px 0 !important; gap: 18px !important; justify-content: flex-start !important; }
+      #s3 .s3-hl     { font-size: clamp(36px, 11.5vw, 56px); }
+      #s3 .s3-row    { display: flex; flex-direction: column; gap: 10px; }
+      #s3 .cross     { display: none; }
+      #s3 .ref-card  { padding: 16px 18px; gap: 8px; }
+      #s3 .rc-show   { font-size: clamp(20px, 6.5vw, 32px); }
+      #s3 .rc-desc   { font-size: 12px; line-height: 1.6; }
+      #s3 .rc-traits { gap: 5px; flex-wrap: wrap; }
+      #s3 .result-row { padding: 14px 18px; gap: 12px; flex-wrap: wrap; }
+      #s3 .res-eq    { font-size: 26px; }
+      #s3 .res-txt   { font-size: 13px; line-height: 1.6; }
+      #s3 .s3-stats  { gap: 24px; flex-wrap: wrap; }
+      #s3 .sst-n     { font-size: 34px; }
+      #s3 .sst-l     { font-size: 9px; }
+
+      /* ── S04 · SIGNATURE ── */
+      #s4 .s4-body { padding: 0 24px; }
+      #s4 .s4-pre  { font-size: 10px; letter-spacing: .26em; margin-bottom: 28px; }
+      .s4-tw       { font-size: clamp(32px, 9vw, 52px); white-space: normal; word-break: break-word; text-align: center; }
+      .tw-sig      { font-size: 14px; margin-top: 28px; max-width: none; text-align: center; line-height: 1.85; }
+      #s4 .s4-rule { margin-top: 24px; height: 36px; }
+
+      /* ── S05 · LOOK & TONE ── */
+      #s5          { flex-direction: column; padding: 68px 20px var(--mob-bot); gap: 16px; }
+      #s5 .s5-hdr  { flex-direction: column; align-items: flex-start; gap: 8px; }
+      #s5 .s5-hl   { font-size: clamp(34px, 11vw, 54px); }
+      #s5 .s5-kws  { flex-wrap: wrap; align-items: flex-start; padding-bottom: 0; }
+      #s5 .s5-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 52vw 32vw; flex: none; height: auto; border-radius: 10px; overflow: hidden; }
+      #s5 .cell-main { grid-column: 1 / 3; grid-row: 1; }
+
+      /* ── S06 · WHY OFTV ── */
+      #s6          { flex-direction: column; padding: 68px 22px var(--mob-bot); gap: 20px; align-items: stretch; }
+      #s6 .s6-left { flex: none; gap: 10px; }
+      #s6 .s6-hl   { font-size: clamp(34px, 11.5vw, 54px); }
+      #s6 .s6-sub  { font-size: 14px; line-height: 1.7; }
+      #s6 .s6-right { gap: 10px; }
+      #s6 .pt      { padding: 14px 16px; gap: 14px; align-items: flex-start; }
+      #s6 .pt-n    { font-size: 26px; width: 26px; }
+      #s6 .pt-head { font-size: 13px; }
+      #s6 .pt-body { font-size: 12px; line-height: 1.6; }
+
+      /* ── S07 · TALENT ── */
+      #s7         { flex-direction: column; padding: 68px 20px var(--mob-bot); gap: 16px; }
+      #s7 .s7-hl  { font-size: clamp(34px, 11.5vw, 54px); }
+      #s7 .t-grid { display: flex; flex-direction: column; gap: 14px; flex: none; }
+      #s7 .t-grid > div { height: 300px; }
+      .tc-fp      { perspective: none; }
+      .tc-fp-r    { transform: none !important; transform-style: flat; }
+      .tc-back    { display: none; }
+      .tc-nm      { font-size: clamp(18px, 5.5vw, 26px); }
+      .tc-fol-n   { font-size: clamp(26px, 7.5vw, 38px); }
+
+      /* ── S08 · CONTENT LANE ── */
+      #s8           { flex-direction: column; padding: 68px 22px var(--mob-bot); gap: 20px; align-items: stretch; }
+      #s8 .s8-left  { flex: none; gap: 10px; }
+      #s8 .s8-hl    { font-size: clamp(32px, 10.5vw, 52px); }
+      #s8 .s8-sub   { font-size: 14px; line-height: 1.7; }
+      #s8 .s8-right { grid-template-columns: 1fr; gap: 10px; }
+      #s8 .lc       { padding: 16px 18px; }
+      #s8 .lc-nm    { font-size: clamp(18px, 5.5vw, 26px); }
+      #s8 .lc-desc  { font-size: 12px; line-height: 1.6; }
+
+      /* ── S09 · SEASON OVERVIEW ── */
+      #s9          { flex-direction: column; padding: 68px 20px var(--mob-bot); gap: 16px; }
+      #s9 .s9-hdr  { flex-direction: column; align-items: flex-start; gap: 6px; }
+      #s9 .s9-hl   { font-size: clamp(34px, 11vw, 54px); }
+      #s9 .s9-meta { font-size: 10px; }
+      .ep-film {
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        flex: none;
+        height: 240px;
+        gap: 8px;
+        scrollbar-width: none;
+        cursor: default;
+      }
+      .ep-film::-webkit-scrollbar { display: none; }
+      .ep-film .ep-fr,
+      .ep-film:hover .ep-fr,
+      .ep-film:hover .ep-fr:hover {
+        flex: 0 0 75vw;
+        min-width: 0;
+        scroll-snap-align: start;
+        border-radius: 10px;
+        cursor: default;
+      }
+      .ep-fr-title { opacity: 1 !important; transform: none !important; white-space: normal; font-size: clamp(14px, 4.2vw, 18px); }
+      .ep-fr-tag   { opacity: 1 !important; font-size: 9px; }
+      .ep-fr-dur   { opacity: 1 !important; }
+      .ep-fr-num   { opacity: .1 !important; bottom: -10px !important; font-size: 64px !important; }
+
+      /* ── S10–S13 · EPISODES ── */
+      .ep-scene              { flex-direction: column; }
+      .ep-scene .ep-img      { flex: 0 0 250px; width: 100%; min-height: 180px; }
+      .ep-scene .ep-img::after { background: linear-gradient(180deg, transparent 40%, var(--bg) 100%); }
+      .ep-scene .ep-info {
+        flex: 1;
+        padding: 18px 22px 0;
+        gap: 12px;
+        justify-content: flex-start;
+        overflow-y: visible;
+      }
+      .ep-scene .ep-num     { font-size: 10px; }
+      .ep-scene .ep-title   { font-size: clamp(28px, 9vw, 48px); }
+      .ep-scene .ep-setting { font-size: 10px; }
+      .ep-scene .ep-body    { font-size: 13px; line-height: 1.75; }
+      .ep-scene .ep-beats   { gap: 8px; }
+      .ep-scene .beat       { font-size: 12px; padding: 9px 12px; }
+      .ep-scene .ep-sig     { font-size: clamp(13px, 3.8vw, 17px); padding: 10px 14px; }
+
+      /* ── S14 · LOCATIONS ── */
+      #s14           { flex-direction: column; padding: 68px 20px var(--mob-bot); gap: 0; }
+      .s14-wrap      { gap: 16px !important; }
+      #s14 .s14-hl   { font-size: clamp(34px, 11vw, 54px); }
+      #s14 .loc-grid { display: flex; flex-direction: column; gap: 12px; flex: none; }
+      #s14 .loc      { height: 190px; border-radius: 10px; }
+      #s14 .loc-nm   { font-size: clamp(18px, 5.5vw, 26px); }
+      #s14 .loc-ep   { font-size: 9px; }
+      #s14 .loc-desc { font-size: 11px; line-height: 1.6; }
+
+      /* ── S15 · CREATOR ENGINE ── */
+      #s15            { flex-direction: column; padding: 68px 22px var(--mob-bot); gap: 20px; align-items: stretch; }
+      #s15 .s15-left  { flex: none; gap: 10px; }
+      #s15 .s15-hl    { font-size: clamp(32px, 10.5vw, 52px); }
+      #s15 .s15-sub   { font-size: 14px; line-height: 1.7; }
+      #s15 .s15-right { gap: 16px; }
+      #s15 .gear-row  { flex-direction: column; gap: 10px; }
+      #s15 .gs        { padding: 14px 16px; border-radius: 10px; }
+      #s15 .gs + .gs  { margin-left: 0; }   /* drop the horizontal-row indent */
+      #s15 .gs::after { display: none; }     /* drop the → connectors */
+      #s15 .gs-t      { font-size: clamp(16px, 5vw, 22px); }
+      #s15 .gs-d      { font-size: 12px; line-height: 1.6; }
+      #s15 .gs-row2   { flex-direction: column; gap: 10px; }
+      #s15 .outcome   { padding: 16px 18px; border-radius: 10px; }
+      #s15 .oc-item   { font-size: 12px; }
+      #s15 .s15-stat-box { flex: none !important; width: 100% !important; border-radius: 10px !important; }
+
+      /* ── S16 · PRODUCTION PLAN ── */
+      #s16      { padding: 0 0 var(--mob-bot); gap: 0; }
+      .s16-wrap { padding: 68px 20px 0 !important; gap: 20px !important; }
+      #s16 .s16-hl   { font-size: clamp(34px, 11vw, 54px); }
+      #s16 .tl       { gap: 10px; }
+      #s16 .tp       { flex-wrap: wrap; padding: 14px 16px; gap: 8px 12px; align-items: flex-start; border-radius: 10px; }
+      #s16 .tp-n     { font-size: 26px; width: 28px; }
+      #s16 .tp-info  { flex: 1 1 auto; }
+      #s16 .tp-nm    { font-size: 13px; }
+      #s16 .tp-dur   { font-size: 9px; }
+      #s16 .tp-bar   { flex: 0 0 100%; height: 18px; margin-top: 2px; }
+      #s16 .tp-tasks { flex: 0 0 100%; font-size: 11px; line-height: 1.6; color: var(--mu); }
+
+      /* ── S17 · PRODUCTION PARTNER ── */
+      #s17              { flex-direction: column; padding: 68px 24px var(--mob-bot); gap: 22px; align-items: stretch; }
+      #s17 .s17-left    { flex: none; gap: 14px; }
+      #s17 .s17-hl      { font-size: clamp(32px, 10.5vw, 52px); }
+      #s17 .s17-partner { font-size: clamp(22px, 7vw, 40px); }
+      #s17 .s17-sub     { font-size: 14px; line-height: 1.7; }
+      #s17 .s17-creds   { gap: 10px; }
+      #s17 .cr-txt      { font-size: 12px; line-height: 1.6; }
+      #s17 .s17-right   { flex: none; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 14px; padding: 20px; border-radius: 12px; }
+      #s17 .s17-logo    { flex: 0 0 100%; font-size: 28px; }
+      #s17 .s17-stat    { flex: 1 1 0; }
+      #s17 .s17-stat-n  { font-size: 26px; }
+      #s17 .s17-stat-l  { font-size: 10px; }
+
+      /* ── S18 · BUDGET ── */
+      #s18      { padding: 0 0 var(--mob-bot); gap: 0; }
+      .s18-wrap { padding: 68px 20px 0 !important; gap: 20px !important; }
+      #s18 .s18-hl      { font-size: clamp(34px, 11vw, 54px); }
+      #s18 .budget-wrap { flex-direction: column; gap: 16px; }
+      #s18 .budget-note { flex: none; padding: 20px; border-radius: 10px; gap: 10px; }
+      #s18 .bn-label    { font-size: 9px; }
+      #s18 .bn-total    { font-size: 40px; }
+      #s18 .bn-sub      { font-size: 9px; }
+      #s18 .bn-desc     { font-size: 12px; line-height: 1.65; }
+      #s18 .bn-items    { gap: 10px; }
+      #s18 .bn-item     { padding: 8px 10px; }
+      #s18 .bn-it-l     { font-size: 10px; }
+      #s18 .bn-it-n     { font-size: 14px; }
+      #s18 .bt          { border-radius: 10px; overflow: hidden; }
+      #s18 .bt-row      { padding: 10px 16px; gap: 8px; }
+      #s18 .bt-l        { font-size: 12px; }
+      #s18 .bt-a        { font-size: 13px; }
+
+      /* ── S19 · CLOSE ── */
+      #s19 .s19-body    { padding: 0 28px; }
+      #s19 .s19-pre     { font-size: 10px; letter-spacing: .26em; margin-bottom: 20px; }
+      #s19 .s19-logo-sz { font-size: clamp(90px, 28vw, 140px); }
+      #s19 .s19-cta     { font-size: clamp(16px, 5vw, 26px); margin-top: 16px; }
+      #s19 .s19-rule    { margin: 14px auto 0; height: 30px; }
+      #s19 .s19-contact { font-size: 13px; margin-top: 12px; line-height: 2.2; text-align: center; }
+
+    }
   </style>
 </head>
 <body>
@@ -1027,7 +1289,7 @@
     <section class="slide" id="s3">
       <div class="oftv-mark a1">OFTV</div>
       <div class="slide-badge a1">03 / 19</div>
-      <div style="display:flex;flex-direction:column;width:100%;padding:5.5% 8%;justify-content:center;gap:26px;">
+      <div class="s3-wrap" style="display:flex;flex-direction:column;width:100%;padding:5.5% 8%;justify-content:center;gap:26px;">
         <p class="label a1">THE FORMAT</p>
         <h2 class="s3-hl a2">THE FORMAT</h2>
         <div class="s3-row a3">
@@ -1408,7 +1670,7 @@
     <section class="slide" id="s14">
       <div class="oftv-mark a1">OFTV</div>
       <div class="slide-badge a1">14 / 19</div>
-      <div style="display:flex;flex-direction:column;width:100%;flex:1;gap:22px;">
+      <div class="s14-wrap" style="display:flex;flex-direction:column;width:100%;flex:1;gap:22px;">
         <div><p class="label a1">LOCATIONS</p><h2 class="s14-hl a2">WHERE WE'LL SHOOT</h2></div>
         <div class="loc-grid">
           <div class="loc a3 ai"><img src="images/Episode 1 Studio scene.jpg" alt="Studio"><div class="loc-info"><div class="loc-nm">RECORDING STUDIO</div><div class="loc-ep">EPISODE 01 — THE COLLAB</div><div class="loc-desc">Full professional recording setup. Vocal booths, mixing desk, live feed capability.</div></div></div>
@@ -1447,7 +1709,7 @@
     <section class="slide" id="s16">
       <div class="oftv-mark a1">OFTV</div>
       <div class="slide-badge a1">16 / 19</div>
-      <div style="display:flex;flex-direction:column;width:100%;padding:5% 7%;gap:26px;">
+      <div class="s16-wrap" style="display:flex;flex-direction:column;width:100%;padding:5% 7%;gap:26px;">
         <div><p class="label a1">TIMELINE</p><h2 class="s16-hl a2">PRODUCTION PLAN</h2></div>
         <div class="tl">
           <div class="tp a3"><div class="tp-n">01</div><div class="tp-info"><div class="tp-nm">PRE-PRODUCTION</div><div class="tp-dur">WEEKS 1–4</div></div><div class="tp-bar"><div class="tp-fill"></div></div><div class="tp-tasks">Script development · Location scouting · Casting guest creators · Technical prep</div></div>
@@ -1486,7 +1748,7 @@
     <section class="slide" id="s18">
       <div class="oftv-mark a1">OFTV</div>
       <div class="slide-badge a1">18 / 19</div>
-      <div style="display:flex;flex-direction:column;width:100%;padding:5% 7%;gap:26px;">
+      <div class="s18-wrap" style="display:flex;flex-direction:column;width:100%;padding:5% 7%;gap:26px;">
         <div><p class="label a1">FINANCIALS</p><h2 class="s18-hl a2">THE BUDGET</h2></div>
         <div class="budget-wrap">
           <div class="bt">
