@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>FML. — Component Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --bg:     #15151C;
+  --surf:   #1E1E28;
+  --surf2:  #262636;
+  --border: #2A2A3A;
+  --p:      #FF2D7E;
+  --b:      #2BC8E8;
+  --am:     #FF9020;
+  --pu:     #8B5CF6;
+  --tx:     #F0F0F5;
+  --mu:     #656578;
+  --dim:    #32324A;
+  --snap:   cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease:   cubic-bezier(0.65, 0, 0.35, 1);
+  --F: 'Bebas Neue', sans-serif;
+  --B: 'Inter', sans-serif;
+  --M: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--tx); font-family: var(--B); }
+body { padding: 44px 40px 80px; }
+
+/* ─── HEADER ─── */
+.ph { margin-bottom: 32px; display: flex; align-items: flex-end; justify-content: space-between; }
+.ph-title { font-family: var(--F); font-size: 46px; line-height: 0.95; letter-spacing: 2px; }
+.ph-title .dot { color: var(--p); }
+.ph-sub { font-family: var(--M); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--mu); margin-top: 5px; }
+.ph-right { font-family: var(--F); font-size: 72px; line-height: 1; color: var(--dim); letter-spacing: 2px; text-align: right; }
+.ph-right em { color: var(--p); font-style: normal; }
+
+/* ─── BENTO ─── */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+
+/* ─── COMP BASE ─── */
+.comp { background: var(--surf); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; position: relative; }
+.ctag {
+  position: absolute; top: 14px; left: 16px; z-index: 20; pointer-events: none;
+  font-family: var(--M); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(101,101,120,0.55);
+}
+
+/* ══════════════════════════════════════
+   C1 — GLITCH LOGO
+   RGB split · scanlines · shake · glow
+══════════════════════════════════════ */
+.c1 {
+  grid-column: span 4; min-height: 300px; background: #111116;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.gw { position: relative; user-select: none; text-align: center; }
+/* scanline overlay */
+.gw-scan {
+  position: absolute; inset: -30px; pointer-events: none; z-index: 3; opacity: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.55) 2px, rgba(0,0,0,0.55) 4px);
+  transition: opacity 0.08s;
+}
+.gw.on .gw-scan { opacity: 0.6; }
+/* main glyph */
+.gl {
+  font-family: var(--F); font-size: 108px; line-height: 1; letter-spacing: 4px;
+  color: var(--tx); display: inline-block; position: relative;
+  transition: text-shadow 0.15s;
+}
+.gl .dot { color: var(--p); }
+.gl::before, .gl::after {
+  content: attr(data-t); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  font-family: var(--F); font-size: 108px; letter-spacing: 4px; pointer-events: none; opacity: 0;
+}
+.gl::before { color: var(--p); }
+.gl::after  { color: var(--b); }
+.gw.on .gl {
+  animation: gshake .3s linear;
+  text-shadow: 0 0 28px rgba(255,45,126,.55), 0 0 60px rgba(255,45,126,.2);
+}
+.gw.on .gl::before { opacity: 1; left: 3px;  animation: gr1 .22s steps(1) infinite; }
+.gw.on .gl::after  { opacity: 1; left: -3px; animation: gr2 .22s steps(1) infinite; }
+@keyframes gshake {
+  0%  { transform: translate(0,0); }   15% { transform: translate(-3px,1px); }
+  30% { transform: translate(3px,-1px);} 45% { transform: translate(-2px,2px); }
+  60% { transform: translate(2px,-2px);}  75% { transform: translate(-3px,0); }
+  90% { transform: translate(3px,1px); } 100%{ transform: translate(0,0); }
+}
+@keyframes gr1 {
+  0%  { clip-path:polygon(0 4%,100% 4%,100% 20%,0 20%);  transform:translate(-4px,0); }
+  13% { clip-path:polygon(0 32%,100% 32%,100% 46%,0 46%); transform:translate(4px,0); }
+  26% { clip-path:polygon(0 14%,100% 14%,100% 28%,0 28%); transform:translate(-3px,0); }
+  39% { clip-path:polygon(0 56%,100% 56%,100% 70%,0 70%); transform:translate(3px,0); }
+  52% { clip-path:polygon(0 40%,100% 40%,100% 54%,0 54%); transform:translate(-4px,0); }
+  65% { clip-path:polygon(0 70%,100% 70%,100% 84%,0 84%); transform:translate(4px,0); }
+  78% { clip-path:polygon(0 82%,100% 82%,100% 96%,0 96%); transform:translate(-3px,0); }
+  100%{ clip-path:polygon(0 2%,100% 2%,100% 18%,0 18%);  transform:translate(3px,0); }
+}
+@keyframes gr2 {
+  0%  { clip-path:polygon(0 50%,100% 50%,100% 66%,0 66%); transform:translate(3px,0); }
+  20% { clip-path:polygon(0 22%,100% 22%,100% 38%,0 38%); transform:translate(-3px,0); }
+  40% { clip-path:polygon(0 70%,100% 70%,100% 86%,0 86%); transform:translate(2px,0); }
+  60% { clip-path:polygon(0 8%,100% 8%,100% 24%,0 24%);  transform:translate(-2px,0); }
+  80% { clip-path:polygon(0 42%,100% 42%,100% 58%,0 58%); transform:translate(3px,0); }
+  100%{ clip-path:polygon(0 78%,100% 78%,100% 94%,0 94%); transform:translate(-3px,0); }
+}
+.gw-hint {
+  font-family: var(--M); font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--mu); margin-top: 16px; display: block;
+  transition: color .3s, letter-spacing .3s var(--spring);
+}
+.gw.on .gw-hint { color: var(--p); letter-spacing: 4px; }
+
+/* ══════════════════════════════════════
+   C2 — EPISODE CARD (3D + spotlight)
+══════════════════════════════════════ */
+.c2 {
+  grid-column: span 8; min-height: 300px; background: transparent;
+  border: none; perspective: 1200px; cursor: pointer; overflow: visible;
+}
+.esh {
+  width: 100%; height: 100%; min-height: 300px; border-radius: 16px;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse at 70% 25%, #2A1020 0%, #15151C 65%);
+  position: relative; overflow: hidden; transform-style: preserve-3d;
+  will-change: transform; transition: border-color .4s, box-shadow .4s;
+}
+.esh:hover {
+  border-color: rgba(255,45,126,.35);
+  box-shadow: 0 0 0 1px rgba(255,45,126,.1), 0 24px 80px rgba(255,45,126,.14), 0 4px 20px rgba(0,0,0,.5);
+}
+/* cursor spotlight */
+.esh-spot {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--sx,50%) var(--sy,50%), rgba(255,45,126,.11) 0%, transparent 55%);
+  transition: opacity .4s;
+}
+.esh:hover .esh-spot { opacity: 1; }
+.esh-num {
+  position: absolute; top: -44px; right: 12px;
+  font-family: var(--F); font-size: 260px; line-height: 1; letter-spacing: -4px;
+  color: rgba(255,45,126,.045); pointer-events: none; user-select: none;
+  transition: color .5s;
+}
+.esh:hover .esh-num { color: rgba(255,45,126,.08); }
+.esh-body {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 32px;
+  background: linear-gradient(to top, rgba(21,21,28,.98) 0%, rgba(21,21,28,.8) 40%, transparent 100%);
+  transform: translateY(24px); transition: transform .5s var(--snap);
+}
+.esh:hover .esh-body { transform: translateY(0); }
+.esh-eye {
+  font-family: var(--M); font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--p); display: block; margin-bottom: 6px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s .02s, transform .4s .02s;
+}
+.esh:hover .esh-eye { opacity: 1; transform: translateY(0); }
+.esh-title { font-family: var(--F); font-size: 60px; line-height: .92; letter-spacing: 1px; color: var(--tx); margin-bottom: 10px; }
+.esh-desc {
+  font-size: 13px; color: rgba(240,240,245,.6); line-height: 1.65; max-width: 500px;
+  opacity: 0; transform: translateY(8px); filter: blur(4px);
+  transition: opacity .4s .1s, transform .4s .1s, filter .4s .1s;
+}
+.esh:hover .esh-desc { opacity: 1; transform: translateY(0); filter: blur(0); }
+.esh-chips {
+  display: flex; gap: 7px; margin-top: 14px;
+  opacity: 0; transform: translateY(8px); transition: opacity .4s .2s, transform .4s .2s;
+}
+.esh:hover .esh-chips { opacity: 1; transform: translateY(0); }
+.esh-chip {
+  font-family: var(--M); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--b); background: rgba(43,200,232,.08); border: 1px solid rgba(43,200,232,.18);
+  border-radius: 4px; padding: 4px 10px;
+}
+
+/* ══════════════════════════════════════
+   C9 — KINETIC TITLE REVEAL
+   Words slide up through clip mask
+══════════════════════════════════════ */
+.c9 {
+  grid-column: span 5; min-height: 240px; background: #111116; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px; gap: 6px;
+}
+.kr-eye {
+  font-family: var(--M); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--mu); opacity: 0; transform: translateY(4px);
+  transition: opacity .5s var(--snap), transform .5s var(--snap);
+}
+.c9.rev .kr-eye { opacity: 1; transform: translateY(0); transition-delay: .55s; }
+.kr-row { display: flex; gap: 14px; align-items: baseline; }
+.kwo { overflow: hidden; line-height: 1; padding-bottom: 6px; }
+.kw {
+  font-family: var(--F); font-size: 80px; letter-spacing: 2px; line-height: 1;
+  color: var(--tx); display: block; transform: translateY(112%);
+  transition: transform .72s var(--snap);
+}
+.kw.acc { color: var(--p); }
+.c9.rev .kr-row .kwo:nth-child(1) .kw { transform: translateY(0); transition-delay: .04s; }
+.c9.rev .kr-row .kwo:nth-child(2) .kw { transform: translateY(0); transition-delay: .14s; }
+.c9.rev .kr-row .kwo:nth-child(3) .kw { transform: translateY(0); transition-delay: .24s; }
+.kr-sub {
+  font-family: var(--M); font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--b); opacity: 0; transition: opacity .5s;
+}
+.c9.rev .kr-sub { opacity: 1; transition-delay: .52s; }
+
+/* ══════════════════════════════════════
+   C7 — TYPEWRITER DIALOGUE
+   Variable-speed typing + signoff reveal
+══════════════════════════════════════ */
+.c7 {
+  grid-column: span 4; min-height: 240px; padding: 26px;
+  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+}
+.tw-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tw-av {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--surf2);
+  border: 1px solid var(--dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.tw-name { font-size: 13px; font-weight: 700; color: var(--b); }
+.tw-role { font-family: var(--M); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mu); }
+.tw-body { font-size: 13.5px; color: rgba(240,240,245,.78); line-height: 1.72; flex: 1; min-height: 68px; }
+.tw-cur {
+  display: inline-block; width: 2px; height: 15px;
+  background: var(--p); vertical-align: text-bottom; margin-left: 1px;
+  animation: twblink 1s steps(1) infinite;
+}
+@keyframes twblink { 0%,100%{opacity:1} 50%{opacity:0} }
+.tw-signoff {
+  font-family: var(--F); font-size: 30px; color: var(--p); letter-spacing: 1px;
+  margin-top: 14px; opacity: 0; transform: translateY(10px);
+  transition: opacity .55s var(--snap), transform .55s var(--snap);
+  text-shadow: 0 0 20px rgba(255,45,126,.35);
+}
+.tw-signoff.vis { opacity: 1; transform: translateY(0); }
+.tw-replay {
+  font-family: var(--M); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--mu); margin-top: 10px; transition: color .3s;
+}
+.c7:hover .tw-replay { color: var(--tx); }
+
+/* ══════════════════════════════════════
+   C11 — HEARTBEAT
+   FML. pulse + SVG EKG draw
+══════════════════════════════════════ */
+.c11 {
+  grid-column: span 3; min-height: 240px; background: #111116; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; gap: 12px;
+}
+.hb-logo {
+  font-family: var(--F); font-size: 50px; letter-spacing: 3px; line-height: 1; color: var(--tx);
+  animation: hbpulse 2.4s ease-in-out infinite;
+}
+.hb-logo .dot { color: var(--p); }
+@keyframes hbpulse {
+  0%,100%{transform:scale(1)}
+  8%{transform:scale(1.05)}
+  16%{transform:scale(1)}
+}
+.hb-svg { width: 100%; max-width: 180px; overflow: visible; }
+.hb-ekg { fill:none; stroke:var(--p); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px rgba(255,45,126,.6)); }
+.hb-flat{ fill:none; stroke:var(--dim); stroke-width:1; stroke-linecap:round; }
+.hb-hint { font-family: var(--M); font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--mu); }
+
+/* ══════════════════════════════════════
+   C3 — TICKER (upgraded glow + color)
+══════════════════════════════════════ */
+.c3 {
+  grid-column: span 12; height: 72px; background: #111116;
+  display: flex; align-items: center; overflow: hidden; position: relative;
+}
+.c3::before,.c3::after {
+  content:''; position:absolute; top:0; bottom:0; width:100px; z-index:2; pointer-events:none;
+}
+.c3::before{ left:0;  background:linear-gradient(to right,#111116,transparent); }
+.c3::after { right:0; background:linear-gradient(to left, #111116,transparent); }
+.tk { display:flex; align-items:center; white-space:nowrap; will-change:transform; }
+.tk-m { font-family:var(--F); font-size:32px; letter-spacing:2px; color:var(--p); padding:0 18px; text-shadow:0 0 18px rgba(255,45,126,.4); flex-shrink:0; }
+.tk-e { font-family:var(--M); font-size:10px; letter-spacing:2.5px; text-transform:uppercase; padding:0 10px; flex-shrink:0; }
+.tk-d { color:var(--dim); font-family:var(--M); font-size:11px; padding:0 4px; flex-shrink:0; }
+
+/* ══════════════════════════════════════
+   C8 — EPISODE FILMSTRIP (accordion)
+══════════════════════════════════════ */
+.c8 { grid-column:span 7; min-height:270px; display:flex; gap:2px; background:var(--bg); padding:0; }
+.c8 .frame:first-child { border-radius:14px 0 0 14px; }
+.c8 .frame:last-child  { border-radius:0 14px 14px 0; }
+.frame {
+  flex:1; min-width:0; position:relative; overflow:hidden; cursor:pointer;
+  transition:flex .5s var(--snap);
+}
+.c8:hover .frame { flex:.55; }
+.c8:hover .frame:hover { flex:3.5; }
+.fr-bg { position:absolute; inset:0; }
+.fr-num {
+  position:absolute; bottom:-24px; right:-4px;
+  font-family:var(--F); font-size:130px; line-height:1; color:#fff; opacity:.06;
+  pointer-events:none; user-select:none;
+  transition:opacity .4s, bottom .4s var(--snap);
+}
+.frame:hover .fr-num { opacity:.18; bottom:-12px; }
+.fr-body {
+  position:absolute; bottom:0; left:0; right:0; padding:14px 16px;
+  background:linear-gradient(to top,rgba(0,0,0,.88),transparent);
+}
+.fr-tag {
+  font-family:var(--M); font-size:8px; letter-spacing:2px; text-transform:uppercase;
+  display:block; margin-bottom:4px; opacity:0; transition:opacity .3s .08s;
+}
+.frame:hover .fr-tag { opacity:1; }
+.fr-title {
+  font-family:var(--F); font-size:22px; letter-spacing:1px; line-height:1; color:var(--tx);
+  opacity:0; transform:translateY(8px); white-space:nowrap;
+  transition:opacity .3s .04s, transform .3s .04s;
+}
+.frame:hover .fr-title { opacity:1; transform:translateY(0); }
+
+/* ══════════════════════════════════════
+   C4 — STAT COUNTER (stagger + flash)
+══════════════════════════════════════ */
+.c4 { grid-column:span 5; min-height:270px; padding:28px; display:flex; flex-direction:column; justify-content:center; gap:20px; }
+.sb { opacity:0; transform:translateX(-10px); transition:opacity .5s var(--snap), transform .5s var(--snap); }
+.sb.vis { opacity:1; transform:translateX(0); }
+.sb-n { font-family:var(--F); font-size:58px; line-height:1; letter-spacing:1px; color:var(--p); font-variant-numeric:tabular-nums; transition:text-shadow .4s; }
+.sb-n.flash { text-shadow:0 0 36px rgba(255,45,126,.85), 0 0 80px rgba(255,45,126,.3); }
+.sb-suf { font-size:34px; color:var(--mu); }
+.sb-l { font-family:var(--M); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--mu); }
+.sb-bar { height:2px; background:var(--border); border-radius:2px; overflow:hidden; margin-top:5px; }
+.sb-fill { height:100%; border-radius:2px; width:0; background:linear-gradient(to right,var(--p),rgba(255,45,126,.25)); transition:width 1.8s var(--spring); }
+
+/* ══════════════════════════════════════
+   C5 — SCENE CURTAIN REVEAL (upgraded)
+   Staggered text after wipe
+══════════════════════════════════════ */
+.c5 { grid-column:span 4; min-height:270px; cursor:pointer; position:relative; }
+.sr-bg { position:absolute; inset:0; background:linear-gradient(135deg,#241408 0%,#181820 55%,#140A1E 100%); }
+.sr-bgn {
+  position:absolute; bottom:-28px; right:4px;
+  font-family:var(--F); font-size:170px; color:rgba(255,144,32,.06); line-height:1;
+  pointer-events:none; user-select:none;
+}
+.sr-cur {
+  position:absolute; inset:0; background:var(--surf); z-index:4;
+  transform-origin:left center; transition:transform .85s var(--ease);
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;
+}
+.c5.open .sr-cur { transform:scaleX(0); }
+.sr-icon {
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color .3s, transform .4s var(--spring);
+}
+.c5:hover .sr-icon { border-color:rgba(255,144,32,.5); transform:scale(1.12); }
+.sr-clbl { font-family:var(--M); font-size:9.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--mu); transition:color .3s; }
+.c5:hover .sr-clbl { color:var(--tx); }
+.sr-text { position:absolute; bottom:0; left:0; right:0; padding:22px 24px; background:linear-gradient(to top,rgba(21,21,28,.97),transparent); z-index:3; }
+/* staggered reveal after curtain */
+.sr-ep  { font-family:var(--M); font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--am); display:block; margin-bottom:5px;  opacity:0; transform:translateY(6px); transition:opacity .4s .52s, transform .4s .52s; }
+.sr-ttl { font-family:var(--F); font-size:44px; line-height:1; letter-spacing:1px; color:var(--tx); margin-bottom:6px; opacity:0; transform:translateY(8px); transition:opacity .4s .64s, transform .4s .64s; }
+.sr-dsc { font-size:12px; color:var(--mu); line-height:1.58; opacity:0; transition:opacity .4s .76s; }
+.sr-off { font-family:var(--F); font-size:24px; color:var(--p); letter-spacing:1px; display:block; margin-top:10px; text-shadow:0 0 18px rgba(255,45,126,.4); opacity:0; transform:translateY(5px); transition:opacity .4s .88s, transform .4s .88s; }
+.c5.open .sr-ep  { opacity:1; transform:translateY(0); }
+.c5.open .sr-ttl { opacity:1; transform:translateY(0); }
+.c5.open .sr-dsc { opacity:1; }
+.c5.open .sr-off { opacity:1; transform:translateY(0); }
+
+/* ══════════════════════════════════════
+   C6 — FLIP CARD (holographic shimmer)
+══════════════════════════════════════ */
+.c6 { grid-column:span 4; min-height:270px; background:transparent; border:none; overflow:visible; perspective:1000px; cursor:pointer; }
+.fl-r { width:100%; height:100%; min-height:270px; position:relative; transform-style:preserve-3d; transition:transform .7s var(--ease); }
+.c6.fl .fl-r { transform:rotateY(180deg); }
+.fl-face { position:absolute; inset:0; border-radius:16px; border:1px solid var(--border); background:var(--surf); backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; }
+.fl-front { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; gap:10px; }
+.fl-tex { position:absolute; inset:0; background:repeating-linear-gradient(-45deg,transparent,transparent 14px,rgba(255,45,126,.03) 14px,rgba(255,45,126,.03) 15px); }
+.fl-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-65%); width:190px; height:190px; background:radial-gradient(circle,rgba(255,45,126,.07),transparent 70%); }
+.fl-av { width:72px; height:72px; border-radius:50%; border:1px solid var(--dim); display:flex; align-items:center; justify-content:center; background:var(--surf2); position:relative; z-index:1; transition:border-color .4s, transform .4s var(--spring); }
+.c6:hover .fl-av { border-color:rgba(255,45,126,.4); transform:scale(1.06); }
+.fl-nm  { font-size:16px; font-weight:800; color:var(--tx); z-index:1; position:relative; }
+.fl-rl  { font-family:var(--M); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--p); z-index:1; position:relative; }
+.fl-cta { font-family:var(--M); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--mu); z-index:1; position:relative; display:flex; align-items:center; gap:6px; }
+.fl-arr { transition:transform .3s var(--spring); display:inline-block; }
+.c6:hover .fl-arr { transform:translateX(5px); }
+/* back */
+.fl-back { transform:rotateY(180deg); padding:26px; display:flex; flex-direction:column; justify-content:space-between; }
+.fl-holo { position:absolute; inset:0; background:linear-gradient(115deg,transparent 20%,rgba(255,45,126,.07) 30%,rgba(43,200,232,.08) 42%,rgba(139,92,246,.07) 54%,rgba(255,144,32,.06) 66%,transparent 76%); background-size:300% 300%; animation:holom 3s linear infinite; pointer-events:none; }
+@keyframes holom { 0%{background-position:0% 0%} 100%{background-position:300% 300%} }
+.fl-bh { font-family:var(--F); font-size:34px; letter-spacing:1px; line-height:1; color:var(--tx); position:relative; z-index:1; }
+.fl-bh .dot { color:var(--p); }
+.fl-bs { font-family:var(--M); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--b); display:block; margin:4px 0 18px; position:relative; z-index:1; }
+.fl-stats { display:flex; gap:20px; position:relative; z-index:1; margin-bottom:16px; }
+.fl-sn { font-family:var(--F); font-size:38px; line-height:1; color:var(--p); }
+.fl-sn .pl { font-size:22px; color:var(--mu); }
+.fl-sl { font-family:var(--M); font-size:8.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mu); }
+.fl-chips { display:flex; gap:6px; flex-wrap:wrap; position:relative; z-index:1; }
+.fl-chip { font-family:var(--M); font-size:8.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--b); background:rgba(43,200,232,.08); border:1px solid rgba(43,200,232,.18); border-radius:4px; padding:4px 9px; }
+.fl-hint { font-family:var(--M); font-size:8.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mu); position:relative; z-index:1; }
+
+/* ══════════════════════════════════════
+   C10 — RING CHART (SVG concentric)
+══════════════════════════════════════ */
+.c10 { grid-column:span 4; min-height:270px; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:24px; gap:16px; }
+.rw { position:relative; width:156px; height:156px; flex-shrink:0; }
+.r-svg { width:156px; height:156px; }
+.r-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.r-cn { font-family:var(--F); font-size:34px; line-height:1; color:var(--p); display:block; }
+.r-leg { display:flex; flex-direction:column; gap:8px; width:100%; }
+.r-row { display:flex; align-items:center; gap:8px; }
+.r-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.r-lbl { font-family:var(--M); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mu); flex:1; }
+.r-val { font-family:var(--F); font-size:20px; color:var(--tx); letter-spacing:1px; }
+
+/* ══════════════════════════════════════
+   C12 — NOISE HERO (canvas grain)
+   Full-width cinematic finale
+══════════════════════════════════════ */
+.c12 { grid-column:span 12; min-height:260px; position:relative; overflow:hidden; }
+.c12-bg { position:absolute; inset:0; background:linear-gradient(135deg,#160E22 0%,#15151C 50%,#0A1820 100%); }
+.c12-canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.07; pointer-events:none; mix-blend-mode:overlay; }
+.c12-content { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; }
+.c12-eye { font-family:var(--M); font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--b); margin-bottom:10px; }
+.c12-main { font-family:var(--F); font-size:88px; letter-spacing:6px; line-height:1; color:var(--p); text-align:center; text-shadow:0 0 40px rgba(255,45,126,.35), 0 0 90px rgba(255,45,126,.15); animation:c12flk 7s ease-in-out infinite; }
+@keyframes c12flk { 0%,88%,100%{opacity:1} 90%{opacity:.82} 91%{opacity:1} 93.5%{opacity:.88} 94.5%{opacity:1} }
+.c12-sub { font-family:var(--M); font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(240,240,245,.35); margin-top:10px; }
+.c12-tag { position:absolute; bottom:14px; right:14px; font-family:var(--M); font-size:8px; letter-spacing:2px; text-transform:uppercase; color:rgba(101,101,120,.45); z-index:3; }
+
+/* ─── LEGEND ─── */
+.legend { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:14px; }
+.li { background:var(--surf); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+.li-n { font-family:var(--M); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--p); margin-bottom:3px; }
+
+/* ─── PERFORMANCE ─── */
+.comp   { contain: layout style; }
+.c12    { isolation: isolate; }
+.fl-r   { will-change: transform; }
+.sr-cur { will-change: transform; }
+.c12-canvas { transform: translateZ(0); }
+
+/* ─── FLUID TYPE — scales with viewport, no layout jumps ─── */
+.gl, .gl::before, .gl::after { font-size: clamp(62px, 7.5vw, 108px); }
+.esh-title { font-size: clamp(30px, 4.2vw, 60px); }
+.kw        { font-size: clamp(46px, 6vw, 80px); }
+.c12-main  { font-size: clamp(50px, 6.5vw, 88px); }
+.hb-logo   { font-size: clamp(30px, 3.8vw, 50px); }
+.sb-n      { font-size: clamp(34px, 4.2vw, 58px); }
+.ph-title  { font-size: clamp(26px, 3.2vw, 46px); }
+.ph-right  { font-size: clamp(44px, 5vw, 72px); }
+
+/* ─── RESPONSIVE ─── */
+
+/* 1100px: breathing room, no structural change */
+@media (max-width: 1100px) {
+  body  { padding: 32px 22px 56px; }
+  .bento { gap: 10px; }
+}
+
+/* 900px: re-stack rows 2 & 4 */
+@media (max-width: 900px) {
+  body  { padding: 24px 16px 44px; }
+  .bento { gap: 8px; }
+  .c9  { grid-column: span 6; }
+  .c7  { grid-column: span 6; }
+  .c11 { grid-column: span 12; min-height: 140px;
+          flex-direction: row; justify-content: center; gap: 32px; }
+  .c11 .hb-svg { max-width: 240px; flex: 1; }
+  .c8  { grid-column: span 12; }
+  .c4  { grid-column: span 12; min-height: auto; padding: 22px 24px;
+          flex-direction: row; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  .sb  { flex: 1; min-width: 110px; }
+  .c5  { grid-column: span 4; }  /* keeps C5(4)+C6(4)+C10(4)=12 */
+}
+
+/* 680px: tablet portrait */
+@media (max-width: 680px) {
+  .c1  { grid-column: span 6; }
+  .c2  { grid-column: span 6; }
+  .c9  { grid-column: span 12; }
+  .c7  { grid-column: span 12; }
+  .c5  { grid-column: span 6; }
+  .c6  { grid-column: span 6; }
+  .c10 { grid-column: span 12; flex-direction: row;
+          padding: 14px 28px; gap: 28px; justify-content: center; }
+  .rw  { flex-shrink: 0; }
+  .legend { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 480px: mobile — single column stack */
+@media (max-width: 480px) {
+  body  { padding: 14px 10px 32px; }
+  .bento { grid-template-columns: 1fr; gap: 8px; }
+  .c1, .c2, .c9, .c7, .c11, .c8, .c4,
+  .c5, .c6, .c10, .c12 { grid-column: span 1; }
+  .c4  { flex-direction: column; padding: 22px; }
+  .c10 { flex-direction: column; }
+  .c11 { flex-direction: column; min-height: 200px; }
+  .ph  { flex-direction: column; gap: 4px; }
+  .ph-right { display: none; }
+  .legend { grid-template-columns: repeat(2, 1fr); }
+  .c3  { height: 58px; }
+  .tk-m { font-size: 24px; }
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  .hb-logo, .c12-main, .fl-holo { animation: none !important; }
+  .kw     { transition: transform .01s !important; }
+  .sr-cur { transition: transform .01s !important; }
+  .fl-r   { transition: transform .01s !important; }
+  .esh-body, .esh-desc, .esh-chips, .esh-eye { transition: opacity .01s !important; }
+}
+.li-nm { font-size:12px; font-weight:700; color:var(--tx); margin-bottom:2px; }
+.li-d { font-size:11px; color:var(--mu); line-height:1.5; }
+.li-t { font-family:var(--M); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--b); margin-top:3px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="ph">
+  <div>
+    <div class="ph-title">FML<span class="dot">.</span> Components</div>
+    <div class="ph-sub">12 Animated Components · Web Series Pitch Deck · v2</div>
+  </div>
+  <div class="ph-right"><em>12</em> COMPS</div>
+</div>
+
+<!-- BENTO ROW 1 -->
+<div class="bento">
+
+  <!-- C1: GLITCH LOGO -->
+  <div class="comp c1" id="c1">
+    <span class="ctag">01 · Glitch Logo</span>
+    <div class="gw" id="gw">
+      <div class="gw-scan"></div>
+      <span class="gl" data-t="FML.">FML<span class="dot">.</span></span>
+      <span class="gw-hint" id="gwhint">Hover to glitch</span>
+    </div>
+  </div>
+
+  <!-- C2: EPISODE CARD -->
+  <div class="comp c2" id="c2">
+    <span class="ctag">02 · Episode Card · 3D + Spotlight</span>
+    <div class="esh" id="esh">
+      <div class="esh-spot" id="eshspot"></div>
+      <div class="esh-num">01</div>
+      <div class="esh-body">
+        <span class="esh-eye">S01 · E01 · OFTV Original</span>
+        <div class="esh-title">EPISODE<br/>ONE</div>
+        <div class="esh-desc">A TV show launch spiralling into chaos. Half-built set, tangled cables, fog machine on, going live in 60 seconds. Nobody has a plan.</div>
+        <div class="esh-chips">
+          <span class="esh-chip">Creator Lead</span>
+          <span class="esh-chip">TV Studio</span>
+          <span class="esh-chip">Live Chaos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C9: KINETIC TITLE REVEAL -->
+  <div class="comp c9" id="c9" title="Click to replay">
+    <span class="ctag">09 · Kinetic Title Reveal</span>
+    <span class="kr-eye">AN OFTV ORIGINAL SERIES</span>
+    <div class="kr-row">
+      <div class="kwo"><span class="kw">FUCK</span></div>
+      <div class="kwo"><span class="kw">MY</span></div>
+      <div class="kwo"><span class="kw acc">LIFE.</span></div>
+    </div>
+    <span class="kr-sub">Scripted Comedy · Season One</span>
+  </div>
+
+  <!-- C7: TYPEWRITER -->
+  <div class="comp c7" id="c7" title="Click to replay">
+    <span class="ctag">07 · Typewriter Dialogue</span>
+    <div class="tw-head">
+      <div class="tw-av">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="5.5" r="2.5" stroke="#32324A" stroke-width="1.5"/>
+          <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#32324A" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tw-name">Creator Lead</div>
+        <div class="tw-role">FML. · Episode One</div>
+      </div>
+    </div>
+    <div class="tw-body" id="twbody"><span class="tw-cur"></span></div>
+    <div class="tw-signoff" id="twsignoff">…fuck my life.</div>
+    <div class="tw-replay">Click to replay ↺</div>
+  </div>
+
+  <!-- C11: HEARTBEAT -->
+  <div class="comp c11" id="c11" title="Click for event">
+    <span class="ctag">11 · Heartbeat</span>
+    <div class="hb-logo">FML<span class="dot">.</span></div>
+    <svg class="hb-svg" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg">
+      <path class="hb-flat" d="M 0 30 L 180 30"/>
+      <path class="hb-ekg" id="hbekg"
+        d="M 0,30 L 28,30 L 36,30 L 42,18 L 48,30 L 58,30 L 64,42 L 70,5 L 76,55 L 82,30 L 92,30 Q 100,22 108,30 L 180,30"
+        style="stroke-dasharray:1;stroke-dashoffset:1"/>
+    </svg>
+    <div class="hb-hint">Click for spike</div>
+  </div>
+
+  <!-- C3: TICKER (full width) -->
+  <div class="comp c3">
+    <span class="ctag" style="z-index:4;color:rgba(101,101,120,.45)">03 · Ticker · Hover to pause</span>
+    <div class="tk" id="tk">
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--p)">Episode One</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--b)">Reconnect</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--am)">Poker Night</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--pu)">Damage Control</span><span class="tk-d">·</span>
+      <!-- duplicate -->
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--p)">Episode One</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--b)">Reconnect</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--am)">Poker Night</span><span class="tk-d">·</span>
+      <span class="tk-m">…fuck my life.</span><span class="tk-d">·</span>
+      <span class="tk-e" style="color:var(--pu)">Damage Control</span><span class="tk-d">·</span>
+    </div>
+  </div>
+
+  <!-- C8: FILMSTRIP ACCORDION -->
+  <div class="comp c8">
+    <span class="ctag" style="z-index:10;color:rgba(101,101,120,.45)">08 · Filmstrip Accordion · Hover</span>
+    <div class="frame">
+      <div class="fr-bg" style="background:linear-gradient(160deg,#2A1020,#15151C)"></div>
+      <div class="fr-num" style="color:#FF2D7E">01</div>
+      <div class="fr-body">
+        <span class="fr-tag" style="color:var(--p)">S01 · E01</span>
+        <div class="fr-title">Episode One</div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="fr-bg" style="background:linear-gradient(160deg,#0A1E24,#15151C)"></div>
+      <div class="fr-num" style="color:#2BC8E8">02</div>
+      <div class="fr-body">
+        <span class="fr-tag" style="color:var(--b)">S01 · E02</span>
+        <div class="fr-title">Reconnect</div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="fr-bg" style="background:linear-gradient(160deg,#241408,#15151C)"></div>
+      <div class="fr-num" style="color:#FF9020">03</div>
+      <div class="fr-body">
+        <span class="fr-tag" style="color:var(--am)">S01 · E03</span>
+        <div class="fr-title">Poker Night</div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="fr-bg" style="background:linear-gradient(160deg,#160E28,#15151C)"></div>
+      <div class="fr-num" style="color:#8B5CF6">04</div>
+      <div class="fr-body">
+        <span class="fr-tag" style="color:var(--pu)">S01 · E04</span>
+        <div class="fr-title">Damage Control</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4: STAT COUNTER -->
+  <div class="comp c4" id="c4">
+    <span class="ctag">04 · Stat Counter</span>
+    <div class="sb" id="sb0">
+      <div class="sb-n"><span class="cnt" data-to="4">0</span><span class="sb-suf"> Episodes</span></div>
+      <div class="sb-l">Season One · OFTV</div>
+      <div class="sb-bar"><div class="sb-fill" data-w="100"></div></div>
+    </div>
+    <div class="sb" id="sb1">
+      <div class="sb-n"><span class="cnt" data-to="3">0</span><span class="sb-suf"> Creators</span></div>
+      <div class="sb-l">Lead Talent · On Screen</div>
+      <div class="sb-bar"><div class="sb-fill" data-w="75"></div></div>
+    </div>
+    <div class="sb" id="sb2">
+      <div class="sb-n"><span class="cnt" data-to="1">0</span><span class="sb-suf">M Reach</span></div>
+      <div class="sb-l">Combined Audience</div>
+      <div class="sb-bar"><div class="sb-fill" data-w="55"></div></div>
+    </div>
+  </div>
+
+  <!-- C5: SCENE CURTAIN -->
+  <div class="comp c5" id="c5">
+    <span class="ctag">05 · Scene Curtain Reveal · Click</span>
+    <div class="sr-bg"></div>
+    <div class="sr-bgn">03</div>
+    <div class="sr-cur" id="srcur">
+      <div class="sr-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#656578" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="sr-clbl" id="srclbl">Click to reveal</span>
+    </div>
+    <div class="sr-text">
+      <span class="sr-ep">S01 · E03 · Poker Night</span>
+      <div class="sr-ttl">POKER<br/>NIGHT</div>
+      <div class="sr-dsc">Grubby garage. The leads in drag. Male egos on a felt table under one dim bulb.</div>
+      <span class="sr-off">…fuck my life.</span>
+    </div>
+  </div>
+
+  <!-- C6: FLIP CARD -->
+  <div class="comp c6" id="c6">
+    <span class="ctag">06 · Creator Flip · Click</span>
+    <div class="fl-r" id="flr">
+      <div class="fl-face fl-front">
+        <div class="fl-tex"></div>
+        <div class="fl-glow"></div>
+        <div class="fl-av">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="10" r="5" stroke="#32324A" stroke-width="1.5"/>
+            <path d="M4 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#32324A" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="fl-nm">Creator Lead</div>
+        <div class="fl-rl">FML. · OFTV</div>
+        <div class="fl-cta">View stats <span class="fl-arr">→</span></div>
+      </div>
+      <div class="fl-face fl-back">
+        <div class="fl-holo"></div>
+        <div>
+          <div class="fl-bh">Creator<br/>Lead<span class="dot">.</span></div>
+          <span class="fl-bs">An OFTV Original</span>
+          <div class="fl-stats">
+            <div><div class="fl-sn">1M<span class="pl">+</span></div><div class="fl-sl">Reach</div></div>
+            <div><div class="fl-sn">4</div><div class="fl-sl">Episodes</div></div>
+            <div><div class="fl-sn">S1</div><div class="fl-sl">Season</div></div>
+          </div>
+          <div class="fl-chips">
+            <span class="fl-chip">Comedy</span>
+            <span class="fl-chip">Mockumentary</span>
+            <span class="fl-chip">OFTV</span>
+          </div>
+        </div>
+        <div class="fl-hint">← Click to flip back</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C10: RING CHART -->
+  <div class="comp c10" id="c10">
+    <span class="ctag">10 · Ring Chart</span>
+    <div class="rw">
+      <svg class="r-svg" viewBox="0 0 156 156" xmlns="http://www.w3.org/2000/svg">
+        <!-- track rings -->
+        <circle cx="78" cy="78" r="64" fill="none" stroke="#2A2A3A" stroke-width="8"/>
+        <circle cx="78" cy="78" r="50" fill="none" stroke="#2A2A3A" stroke-width="7"/>
+        <circle cx="78" cy="78" r="36" fill="none" stroke="#2A2A3A" stroke-width="6"/>
+        <!-- animated fills (rotated -90deg via transform) -->
+        <circle id="r1" cx="78" cy="78" r="64" fill="none" stroke="#FF2D7E" stroke-width="8"
+          stroke-linecap="round" transform="rotate(-90 78 78)"
+          style="stroke-dasharray:402;stroke-dashoffset:402;transition:stroke-dashoffset 1.6s cubic-bezier(0.22,1,0.36,1);filter:drop-shadow(0 0 4px rgba(255,45,126,.5))"/>
+        <circle id="r2" cx="78" cy="78" r="50" fill="none" stroke="#2BC8E8" stroke-width="7"
+          stroke-linecap="round" transform="rotate(-90 78 78)"
+          style="stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.6s .2s cubic-bezier(0.22,1,0.36,1);filter:drop-shadow(0 0 4px rgba(43,200,232,.5))"/>
+        <circle id="r3" cx="78" cy="78" r="36" fill="none" stroke="#8B5CF6" stroke-width="6"
+          stroke-linecap="round" transform="rotate(-90 78 78)"
+          style="stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1.6s .4s cubic-bezier(0.22,1,0.36,1);filter:drop-shadow(0 0 4px rgba(139,92,246,.5))"/>
+      </svg>
+      <div class="r-center">
+        <span class="r-cn" id="rcn">0</span>
+      </div>
+    </div>
+    <div class="r-leg">
+      <div class="r-row"><div class="r-dot" style="background:var(--p)"></div><span class="r-lbl">Season Episodes</span><span class="r-val">4</span></div>
+      <div class="r-row"><div class="r-dot" style="background:var(--b)"></div><span class="r-lbl">Lead Creators</span><span class="r-val">3</span></div>
+      <div class="r-row"><div class="r-dot" style="background:var(--pu)"></div><span class="r-lbl">Platform Score</span><span class="r-val">94</span></div>
+    </div>
+  </div>
+
+  <!-- C12: NOISE HERO -->
+  <div class="comp c12" id="c12">
+    <span class="ctag" style="z-index:4">12 · Noise Hero</span>
+    <div class="c12-bg"></div>
+    <canvas class="c12-canvas" id="c12cv"></canvas>
+    <div class="c12-content">
+      <div class="c12-eye">AN OFTV ORIGINAL SERIES</div>
+      <div class="c12-main">…FUCK<br/>MY LIFE.</div>
+      <div class="c12-sub">Scripted Comedy · Single Camera · Season One</div>
+    </div>
+    <div class="c12-tag">design/components.html · v2</div>
+  </div>
+
+</div><!-- /bento -->
+
+<!-- LEGEND -->
+<div class="legend" style="margin-top:14px">
+  <div class="li"><div class="li-n">01</div><div class="li-nm">Glitch Logo</div><div class="li-d">RGB split + scanlines + shake</div><div class="li-t">Hover · auto 5s</div></div>
+  <div class="li"><div class="li-n">02</div><div class="li-nm">Episode Card</div><div class="li-d">3D tilt + spotlight + blur reveal</div><div class="li-t">Mousemove</div></div>
+  <div class="li"><div class="li-n">03</div><div class="li-nm">Ticker</div><div class="li-d">Infinite scroll + per-episode colors</div><div class="li-t">Hover to pause</div></div>
+  <div class="li"><div class="li-n">04</div><div class="li-nm">Stat Counter</div><div class="li-d">Staggered entrance + glow flash</div><div class="li-t">Scroll into view</div></div>
+  <div class="li"><div class="li-n">05</div><div class="li-nm">Scene Reveal</div><div class="li-d">Curtain wipe + staggered text</div><div class="li-t">Click</div></div>
+  <div class="li"><div class="li-n">06</div><div class="li-nm">Creator Flip</div><div class="li-d">3D flip + holographic shimmer</div><div class="li-t">Click</div></div>
+  <div class="li"><div class="li-n">07</div><div class="li-nm">Typewriter</div><div class="li-d">Variable-speed typing + signoff</div><div class="li-t">Auto · click replay</div></div>
+  <div class="li"><div class="li-n">08</div><div class="li-nm">Filmstrip</div><div class="li-d">Accordion expand per episode</div><div class="li-t">Hover frame</div></div>
+  <div class="li"><div class="li-n">09</div><div class="li-nm">Title Reveal</div><div class="li-d">Clip-mask word slide-up stagger</div><div class="li-t">Auto · click replay</div></div>
+  <div class="li"><div class="li-n">10</div><div class="li-nm">Ring Chart</div><div class="li-d">SVG stroke-dashoffset animation</div><div class="li-t">Scroll into view</div></div>
+  <div class="li"><div class="li-n">11</div><div class="li-nm">Heartbeat</div><div class="li-d">SVG path draw + logo pulse</div><div class="li-t">Auto · click spike</div></div>
+  <div class="li"><div class="li-n">12</div><div class="li-nm">Noise Hero</div><div class="li-d">Canvas grain + text flicker</div><div class="li-t">Always on</div></div>
+</div>
+
+<script>
+/* ═══ C1: GLITCH LOGO ═══ */
+const gw = document.getElementById('gw');
+const gwhint = document.getElementById('gwhint');
+function gOn()  { gw.classList.add('on');  gwhint.textContent = '…fuck my life.'; }
+function gOff() { gw.classList.remove('on'); gwhint.textContent = 'Hover to glitch'; }
+gw.addEventListener('mouseenter', gOn);
+gw.addEventListener('mouseleave', gOff);
+// auto every 5–7s for 400ms
+function autoGlitch() {
+  if (!gw.matches(':hover')) { gOn(); setTimeout(gOff, 420); }
+  setTimeout(autoGlitch, 5000 + Math.random() * 2000);
+}
+setTimeout(autoGlitch, 2000);
+
+/* ═══ C2: EPISODE CARD 3D + SPOTLIGHT ═══ */
+const c2el = document.getElementById('c2');
+const esh  = document.getElementById('esh');
+const spot = document.getElementById('eshspot');
+let tiltX = 0, tiltY = 0, targetX = 0, targetY = 0, rafId, returnTO;
+
+function lerpTilt() {
+  tiltX += (targetX - tiltX) * 0.1;
+  tiltY += (targetY - tiltY) * 0.1;
+  esh.style.transform = `rotateX(${tiltY}deg) rotateY(${tiltX}deg) scale(1.012)`;
+  rafId = requestAnimationFrame(lerpTilt);
+}
+c2el.addEventListener('mouseenter', () => {
+  clearTimeout(returnTO);
+  esh.style.transition = 'border-color .4s, box-shadow .4s';
+  rafId = requestAnimationFrame(lerpTilt);
+});
+c2el.addEventListener('mousemove', (e) => {
+  const r = c2el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top)  / r.height;
+  targetX = (x - .5) * 14;
+  targetY = (.5 - y) * 9;
+  spot.style.setProperty('--sx', (x * 100) + '%');
+  spot.style.setProperty('--sy', (y * 100) + '%');
+});
+c2el.addEventListener('mouseleave', () => {
+  cancelAnimationFrame(rafId);
+  targetX = 0; targetY = 0; tiltX = 0; tiltY = 0;
+  esh.style.transition = 'transform .7s cubic-bezier(0.22,1,0.36,1), border-color .4s, box-shadow .4s';
+  esh.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+  returnTO = setTimeout(() => { esh.style.transition = 'border-color .4s, box-shadow .4s'; }, 700);
+});
+
+/* ═══ C9: KINETIC TITLE ═══ */
+const c9 = document.getElementById('c9');
+function revealTitle() {
+  c9.classList.remove('rev');
+  void c9.offsetWidth; // reflow
+  c9.classList.add('rev');
+}
+revealTitle(); // auto on load
+c9.addEventListener('click', revealTitle);
+
+/* ═══ C7: TYPEWRITER ═══ */
+const twbody   = document.getElementById('twbody');
+const twsignoff = document.getElementById('twsignoff');
+const LINE = "I had a plan. I had a spreadsheet. The spreadsheet is gone. Everything is gone. I am also basically gone.";
+let twTimer = null, twSignoffTimer = null;
+
+function runTypewriter() {
+  clearTimeout(twTimer);
+  clearTimeout(twSignoffTimer);
+  twsignoff.classList.remove('vis');
+  twbody.innerHTML = '<span class="tw-cur"></span>';
+  let i = 0;
+  const cursor = twbody.querySelector('.tw-cur');
+  function type() {
+    if (i < LINE.length) {
+      const ch = LINE[i];
+      const delay = ch === '.' || ch === ',' ? 200 + Math.random() * 120
+                  : ch === ' ' ? 40 + Math.random() * 20
+                  : 42 + Math.random() * 38;
+      twbody.insertBefore(document.createTextNode(ch), cursor);
+      i++;
+      twTimer = setTimeout(type, delay);
+    } else {
+      twSignoffTimer = setTimeout(() => twsignoff.classList.add('vis'), 900);
+    }
+  }
+  twTimer = setTimeout(type, 400);
+}
+runTypewriter();
+document.getElementById('c7').addEventListener('click', runTypewriter);
+
+/* ═══ C11: HEARTBEAT ═══ */
+const ekgPath = document.getElementById('hbekg');
+const ekgLen  = ekgPath.getTotalLength ? ekgPath.getTotalLength() : 260;
+ekgPath.style.strokeDasharray  = ekgLen;
+ekgPath.style.strokeDashoffset = ekgLen;
+
+function drawEKG(dur) {
+  ekgPath.style.transition = `stroke-dashoffset ${dur || 2.2}s cubic-bezier(0.22,1,0.36,1)`;
+  ekgPath.style.strokeDashoffset = 0;
+}
+function resetEKG() {
+  ekgPath.style.transition = 'none';
+  ekgPath.style.strokeDashoffset = ekgLen;
+}
+
+let ekgSpiking = false;
+
+function loopEKG() {
+  if (ekgSpiking) return;
+  resetEKG();
+  setTimeout(() => drawEKG(2.2), 80);
+}
+loopEKG();
+setInterval(loopEKG, 4200);
+// Click: fast spike — blocks the interval for its duration
+document.getElementById('c11').addEventListener('click', () => {
+  ekgSpiking = true;
+  resetEKG();
+  setTimeout(() => {
+    drawEKG(0.6);
+    setTimeout(() => { ekgSpiking = false; }, 700);
+  }, 40);
+});
+
+/* ═══ C4: STAT COUNTER ═══ */
+let counted = false;
+function runStats() {
+  if (counted) return; counted = true;
+  document.querySelectorAll('.sb').forEach((el, i) => {
+    setTimeout(() => el.classList.add('vis'), i * 160);
+  });
+  document.querySelectorAll('.cnt').forEach((el, i) => {
+    const to = parseInt(el.dataset.to);
+    const dur = 1300; const delay = i * 200;
+    setTimeout(() => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(e * to);
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+          el.textContent = to;
+          // flash glow
+          const n = el.closest('.sb-n');
+          n.classList.add('flash');
+          setTimeout(() => n.classList.remove('flash'), 400);
+        }
+      };
+      requestAnimationFrame(tick);
+    }, delay);
+  });
+  document.querySelectorAll('.sb-fill').forEach((bar, i) => {
+    setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, i * 220 + 120);
+  });
+}
+new IntersectionObserver(es => { if (es[0].isIntersecting) runStats(); }, { threshold: .4 })
+  .observe(document.getElementById('c4'));
+
+/* ═══ C5: SCENE CURTAIN ═══ */
+const c5el   = document.getElementById('c5');
+const srclbl = document.getElementById('srclbl');
+let c5open   = false;
+c5el.addEventListener('click', () => {
+  c5open = !c5open;
+  c5el.classList.toggle('open', c5open);
+  srclbl.textContent = c5open ? 'Click to reset' : 'Click to reveal';
+});
+
+/* ═══ C6: FLIP CARD ═══ */
+document.getElementById('c6').addEventListener('click', function() { this.classList.toggle('fl'); });
+
+/* ═══ C10: RING CHART ═══ */
+let ringed = false;
+function animRings() {
+  if (ringed) return; ringed = true;
+  // r = 64 → circ ≈ 402; fill 100% (4/4 eps)
+  document.getElementById('r1').style.strokeDashoffset = 402 * (1 - 1.0);
+  // r = 50 → circ ≈ 314; fill 75% (3 creators)
+  document.getElementById('r2').style.strokeDashoffset = 314 * (1 - 0.75);
+  // r = 36 → circ ≈ 226; fill 94%
+  document.getElementById('r3').style.strokeDashoffset = 226 * (1 - 0.94);
+  // center count-up to 4
+  const cn = document.getElementById('rcn');
+  const t0 = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - t0) / 1600, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    cn.textContent = Math.round(e * 4);
+    if (p < 1) requestAnimationFrame(tick);
+    else cn.textContent = 4;
+  };
+  setTimeout(() => requestAnimationFrame(tick), 400);
+}
+new IntersectionObserver(es => { if (es[0].isIntersecting) animRings(); }, { threshold: .4 })
+  .observe(document.getElementById('c10'));
+
+/* ═══ C3: TICKER — smooth decelerate/accelerate on hover ═══ */
+(function() {
+  const tk = document.getElementById('tk');
+  const c3 = tk.closest('.c3');
+  let x = 0, spd = 1, targetSpd = 1; // spd=1 → full speed from frame 1, no ramp-up
+  let half = 0, basePx = 0;
+
+  function measure() {
+    // cache half once fonts are loaded so scrollWidth is font-accurate
+    half  = Math.round(tk.scrollWidth / 2);
+    basePx = half > 0 ? half / (18 * 60) : 0.8; // match original 18 s timing
+  }
+
+  function loop() {
+    spd += (targetSpd - spd) * 0.048; // lerp ~1 s to full stop / resume
+    x   -= basePx * spd;
+    if (x <= -half) x += half; // seamless wrap at cached boundary
+    tk.style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(loop);
+  }
+
+  // Wait for Google Fonts so scrollWidth reflects real glyph widths
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    measure();
+    loop();
+  });
+
+  // Resize: recalculate boundary, keep position proportional
+  window.addEventListener('resize', () => {
+    const newHalf = Math.round(tk.scrollWidth / 2);
+    if (newHalf > 0 && half > 0) {
+      x     = (x / half) * newHalf;
+      half  = newHalf;
+      basePx = half / (18 * 60);
+    }
+  });
+
+  c3.addEventListener('mouseenter', () => { targetSpd = 0; });
+  c3.addEventListener('mouseleave', () => { targetSpd = 1; });
+})();
+
+/* ═══ C12: NOISE CANVAS ═══ */
+(function() {
+  const cv  = document.getElementById('c12cv');
+  const ctx = cv.getContext('2d');
+  let W, H, frame = 0;
+  function resize() {
+    W = cv.offsetWidth  || 300;
+    H = cv.offsetHeight || 280;
+    cv.width  = W;
+    cv.height = H;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function drawNoise() {
+    frame++;
+    if (frame % 3 === 0) { // ~20fps grain
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.random() * 255 | 0;
+        d[i] = d[i+1] = d[i+2] = v; d[i+3] = 14;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    requestAnimationFrame(drawNoise);
+  }
+  drawNoise();
+})();
+</script>
+</body>
+</html>

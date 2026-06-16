@@ -1,0 +1,1052 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>FML. — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:        #1C1C22;
+  --surface:   #242430;
+  --surface2:  #2C2C3A;
+  --border:    #2E2E3E;
+  --primary:   #FF2D7E;
+  --secondary: #2BC8E8;
+  --text:      #F0F0F5;
+  --muted:     #6B6B85;
+  --dim:       #3A3A50;
+  --ep1:       #FF2D7E;
+  --ep2:       #2BC8E8;
+  --ep3:       #FF9020;
+  --ep4:       #8B5CF6;
+  --display:   'Bebas Neue', sans-serif;
+  --body:      'Inter', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--text); font-family: var(--body); }
+body { max-width: 1200px; margin: 0 auto; padding: 60px 40px 100px; }
+
+/* ── UTILITIES ── */
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 16px;
+  display: block;
+}
+.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 60px 0;
+}
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── HEADER ── */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 60px;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.hero-logo {
+  font-family: var(--display);
+  font-size: 120px;
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero-logo .dot { color: var(--primary); }
+.hero-tagline {
+  font-family: var(--display);
+  font-size: 32px;
+  color: var(--primary);
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-meta span { color: var(--text); }
+
+/* ── SECTION HEADER ── */
+.section { margin-bottom: 60px; }
+.section-title {
+  font-family: var(--display);
+  font-size: 48px;
+  letter-spacing: 1px;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 32px;
+}
+
+/* ── COLOR SWATCHES ── */
+.swatch {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.swatch-fill { height: 120px; }
+.swatch-body { background: var(--surface); padding: 16px; }
+.swatch-tier {
+  font-weight: 700;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+}
+.swatch-hex {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 8px;
+}
+.swatch-use {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: block;
+}
+
+/* ── EXTENDED PALETTE ── */
+.palette-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.palette-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.chip-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.chip-info {}
+.chip-name { font-size: 12px; font-weight: 600; display: block; }
+.chip-hex {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+}
+
+/* ── TYPOGRAPHY ── */
+.type-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  margin-bottom: 16px;
+}
+.type-display {
+  font-family: var(--display);
+  font-size: 80px;
+  line-height: 0.9;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.type-display .accent { color: var(--primary); }
+.type-heading {
+  font-family: var(--body);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.type-body-sample {
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 10px;
+}
+.type-mono-sample {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 16px;
+}
+
+/* Scale table */
+.scale-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.scale-table tr { border-bottom: 1px solid var(--border); }
+.scale-table td { padding: 10px 0; vertical-align: middle; }
+.scale-table td:first-child {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  width: 140px;
+}
+.scale-table td:last-child {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  text-align: right;
+}
+
+/* ── PRINCIPLES ── */
+.principle-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.principle-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--primary);
+}
+.principle-num {
+  font-family: var(--display);
+  font-size: 48px;
+  color: var(--dim);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.principle-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.principle-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── COMPONENTS ── */
+.comp-group { margin-bottom: 40px; }
+.comp-group-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: block;
+}
+.comp-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* Buttons */
+.btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-block;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: transparent; color: var(--secondary); border: 1px solid var(--secondary); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-dark { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+/* Badges */
+.badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 4px 10px;
+  display: inline-block;
+  font-weight: 500;
+}
+.badge-primary { background: rgba(255,45,126,0.15); color: var(--primary); border: 1px solid rgba(255,45,126,0.3); }
+.badge-secondary { background: rgba(43,200,232,0.12); color: var(--secondary); border: 1px solid rgba(43,200,232,0.3); }
+.badge-ep3 { background: rgba(255,144,32,0.12); color: var(--ep3); border: 1px solid rgba(255,144,32,0.3); }
+.badge-ep4 { background: rgba(139,92,246,0.12); color: var(--ep4); border: 1px solid rgba(139,92,246,0.3); }
+.badge-neutral { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+/* Quote card */
+.quote-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  position: relative;
+}
+.quote-text {
+  font-family: var(--display);
+  font-size: 52px;
+  color: var(--primary);
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.quote-attr {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+/* Creator placeholder */
+.creator-placeholder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  aspect-ratio: 3/4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.creator-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 8px,
+    rgba(255,45,126,0.04) 8px, rgba(255,45,126,0.04) 9px
+  );
+}
+.placeholder-icon {
+  width: 48px; height: 48px;
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.placeholder-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+/* Cards */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+.info-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.info-card-body {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── EPISODE TILES ── */
+.ep-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.ep-tile-header {
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  position: relative;
+}
+.ep-num {
+  font-family: var(--display);
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0.12;
+  position: absolute;
+  top: -8px; right: 12px;
+  letter-spacing: -2px;
+}
+.ep-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+.ep-body { padding: 16px; }
+.ep-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.ep-sub { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ── WORDMARKS ── */
+.wm-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 140px;
+  justify-content: center;
+}
+.wm-lockup { display: flex; align-items: baseline; gap: 6px; }
+.wm-main {
+  font-family: var(--display);
+  font-size: 40px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--text);
+}
+.wm-dot { color: var(--primary); }
+.wm-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wm-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: auto; }
+.wm-series-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── CREATOR PHOTO CARDS ── */
+.creator-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.creator-card {
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.creator-card img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: 50% 10%;
+  display: block;
+  filter: brightness(.82) saturate(.88);
+}
+.creator-card-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(180deg, transparent, rgba(12,12,18,.92));
+}
+.creator-card-name {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.creator-card-meta {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── PHOTO ASSET TILES ── */
+.photo-asset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.photo-asset-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.photo-asset {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.photo-asset img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  filter: brightness(.8) saturate(.82);
+}
+.photo-asset-info {
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.photo-asset-title {
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.photo-asset-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── SIGN-OFF ── */
+.signoff {
+  margin-top: 80px;
+  padding: 60px 0 40px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.signoff-text {
+  font-family: var(--display);
+  font-size: 96px;
+  color: var(--primary);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.signoff-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-eyebrow">FML. Design System &nbsp;·&nbsp; Brand Reference v1 &nbsp;·&nbsp; 2026</div>
+  <div class="hero-logo">FML<span class="dot">.</span></div>
+  <div class="hero-tagline">…fuck my life.</div>
+  <div class="hero-meta">
+    Platform: <span>OFTV</span> &nbsp;·&nbsp;
+    Format: <span>Scripted Comedy Series</span> &nbsp;·&nbsp;
+    Theme: <span>Cinematic Dark</span> &nbsp;·&nbsp;
+    Version: <span>v1.0</span>
+  </div>
+</div>
+
+<!-- ── COLORS ── -->
+<div class="section">
+  <span class="label">01 · Color Hierarchy</span>
+  <div class="section-title">The Palette</div>
+  <div class="grid-3">
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#1C1C22;border-bottom:1px solid #2E2E3E"></div>
+      <div class="swatch-body">
+        <span class="swatch-tier" style="color:var(--text)">Deep Charcoal</span>
+        <span class="swatch-hex">#1C1C22</span>
+        <span class="swatch-use">Primary background. Rich near-black — not flat. Sets the cinematic foundation for every slide.</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#FF2D7E"></div>
+      <div class="swatch-body">
+        <span class="swatch-tier" style="color:#FF2D7E">Hot Magenta</span>
+        <span class="swatch-hex">#FF2D7E</span>
+        <span class="swatch-use">Primary accent. Logo period, headlines, highlights, sign-off line. The show's visual heartbeat.</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#2BC8E8"></div>
+      <div class="swatch-body">
+        <span class="swatch-tier" style="color:#2BC8E8">Electric Blue</span>
+        <span class="swatch-hex">#2BC8E8</span>
+        <span class="swatch-use">Secondary accent. Character names on scene pages. Used sparingly for contrast and cool energy.</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="label" style="margin-top:40px;display:block">Extended Palette</span>
+  <div class="palette-row">
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#242430;border:1px solid #2E2E3E"></div>
+      <div class="chip-info"><span class="chip-name">Surface</span><span class="chip-hex">#242430</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#2C2C3A"></div>
+      <div class="chip-info"><span class="chip-name">Surface 2</span><span class="chip-hex">#2C2C3A</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#2E2E3E"></div>
+      <div class="chip-info"><span class="chip-name">Border</span><span class="chip-hex">#2E2E3E</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#F0F0F5"></div>
+      <div class="chip-info"><span class="chip-name">Text</span><span class="chip-hex">#F0F0F5</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#6B6B85"></div>
+      <div class="chip-info"><span class="chip-name">Muted</span><span class="chip-hex">#6B6B85</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#FF9020"></div>
+      <div class="chip-info"><span class="chip-name">Amber (Ep3)</span><span class="chip-hex">#FF9020</span></div>
+    </div>
+    <div class="palette-chip">
+      <div class="chip-dot" style="background:#8B5CF6"></div>
+      <div class="chip-info"><span class="chip-name">Purple (Ep4)</span><span class="chip-hex">#8B5CF6</span></div>
+    </div>
+  </div>
+</div>
+<hr class="rule"/>
+
+<!-- ── TYPOGRAPHY ── -->
+<div class="section">
+  <span class="label">02 · Typography</span>
+  <div class="section-title">Type System</div>
+
+  <div class="type-card" style="margin-bottom:16px">
+    <div class="type-display">FUCK MY<span class="accent">.</span></div>
+    <div class="comp-row" style="margin-bottom:12px">
+      <span class="badge badge-primary">Display</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px">BEBAS NEUE · 80–120px · TRACKING +1px</span>
+    </div>
+    <div class="type-body-sample">Used for massive slide headlines, episode numbers, and the recurring sign-off motif. Always all-caps. The primary display voice — bold, loud, and cinematic.</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="type-card">
+      <div class="type-heading">The show for people<br/>whose life is a mess.</div>
+      <div class="comp-row" style="margin-bottom:12px">
+        <span class="badge badge-neutral">Heading</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px">INTER 900 · 24–32px</span>
+      </div>
+      <div class="type-body-sample">Inter Black for sub-heads and pull-quotes when Bebas would be too heavy. Tight tracking at large sizes.</div>
+    </div>
+    <div class="type-card">
+      <div class="type-body-sample" style="font-size:15px;color:var(--text);line-height:1.8">
+        FML is a scripted comedy series for OFTV — four episodes following creators whose real lives are a revolving door of spectacular disasters. Mockumentary-style, single camera, and brutally funny.
+      </div>
+      <div class="comp-row" style="margin-top:16px">
+        <span class="badge badge-neutral">Body</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px">INTER 400 · 14–16px · LINE-HEIGHT 1.7</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-card">
+    <span class="type-mono-sample">AN OFTV ORIGINAL SERIES &nbsp;·&nbsp; S01 · E01 &nbsp;·&nbsp; EPISODE ONE &nbsp;·&nbsp; FILMMAKER: [NAME]</span>
+    <div class="comp-row" style="margin-top:16px">
+      <span class="badge badge-secondary">Labels / Codes</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1.5px">JETBRAINS MONO 400 · 9–11px · TRACKING +2px · ALL CAPS</span>
+    </div>
+  </div>
+
+  <span class="label" style="margin-top:32px;display:block">Type Scale</span>
+  <div class="type-card">
+    <table class="scale-table">
+      <tr>
+        <td>Display / Hero</td>
+        <td><span style="font-family:var(--display);font-size:80px;color:var(--text);line-height:1">FML<span style="color:var(--primary)">.</span></span></td>
+        <td>Bebas Neue · 80–120px</td>
+      </tr>
+      <tr>
+        <td>Section Title</td>
+        <td><span style="font-family:var(--display);font-size:48px;color:var(--text);line-height:1">The Format</span></td>
+        <td>Bebas Neue · 48px</td>
+      </tr>
+      <tr>
+        <td>H1 Body</td>
+        <td><span style="font-family:var(--body);font-size:28px;font-weight:900;color:var(--text)">SNL × The Office</span></td>
+        <td>Inter 900 · 28px</td>
+      </tr>
+      <tr>
+        <td>H2 Body</td>
+        <td><span style="font-family:var(--body);font-size:18px;font-weight:700;color:var(--text)">Season One Overview</span></td>
+        <td>Inter 700 · 18px</td>
+      </tr>
+      <tr>
+        <td>Body Regular</td>
+        <td><span style="font-family:var(--body);font-size:14px;color:var(--muted)">A scripted comedy series for OFTV.</span></td>
+        <td>Inter 400 · 14px</td>
+      </tr>
+      <tr>
+        <td>Label / Tag</td>
+        <td><span style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--secondary)">AN OFTV ORIGINAL</span></td>
+        <td>JetBrains Mono · 10px</td>
+      </tr>
+    </table>
+  </div>
+</div>
+<hr class="rule"/>
+
+<!-- ── PRINCIPLES ── -->
+<div class="section">
+  <span class="label">03 · Principles</span>
+  <div class="section-title">Design Rules</div>
+  <div class="grid-3">
+    <div class="principle-card">
+      <div class="principle-num">01</div>
+      <div class="principle-title">Cinematic and Dark</div>
+      <div class="principle-desc">Rich near-black charcoal backgrounds — never flat black. Every surface should feel like a dimmed cinema screen, not a void.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">02</div>
+      <div class="principle-title">Magenta Lands Hard</div>
+      <div class="principle-desc">The logo period, every highlight, and the sign-off line are all hot magenta. It's not a tint — it's a loud, recurring beat. You should see it on every page.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">03</div>
+      <div class="principle-title">Bold Contrast</div>
+      <div class="principle-desc">Oversized display headlines against small all-caps mono labels. Nothing lives in the middle weight. If it's big, make it massive; if it's small, make it a label.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">04</div>
+      <div class="principle-title">Generous Space</div>
+      <div class="principle-desc">Generous white space and oversized episode numbers. Nothing cramped, nothing timid. Empty space is cinematic — use it.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">05</div>
+      <div class="principle-title">Comedy Energy</div>
+      <div class="principle-desc">Premium streaming look but with real, slightly chaotic energy. Images are candid film stills, not staged promo shots. Mockumentary feel throughout.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">06</div>
+      <div class="principle-title">Sign Off Every Page</div>
+      <div class="principle-desc">"…fuck my life." is the show's recurring motif — in magenta, in Bebas Neue, loud. It closes scenes, punctuates moments, and reminds everyone what this show is about.</div>
+    </div>
+  </div>
+</div>
+<hr class="rule"/>
+
+<!-- ── COMPONENTS ── -->
+<div class="section">
+  <span class="label">04 · Components</span>
+  <div class="section-title">UI Language</div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Buttons</span>
+    <div class="comp-row">
+      <span class="btn btn-primary">Watch Now</span>
+      <span class="btn btn-secondary">View Episodes</span>
+      <span class="btn btn-dark">Download Deck</span>
+      <span class="btn btn-ghost">Learn More</span>
+    </div>
+  </div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Badges · Tags</span>
+    <div class="comp-row">
+      <span class="badge badge-primary">OFTV Original</span>
+      <span class="badge badge-secondary">Reconnect</span>
+      <span class="badge badge-ep3">Poker Night</span>
+      <span class="badge badge-ep4">Damage Control</span>
+      <span class="badge badge-neutral">Mockumentary</span>
+      <span class="badge badge-neutral">16:9 · 4 Episodes</span>
+    </div>
+  </div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Sign-off Motif</span>
+    <div class="quote-card">
+      <div class="quote-text">…fuck my life.</div>
+      <div class="quote-attr">Recurring sign-off line · Hot Magenta #FF2D7E · Bebas Neue · Used on every episode scene page</div>
+    </div>
+  </div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Creator Portraits — Primary</span>
+    <div class="creator-photo-grid">
+      <div class="creator-card">
+        <img src="images/katie.jpg" alt="Katie">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">KATIE</div>
+          <div class="creator-card-meta">Lead Creator · FML.</div>
+        </div>
+      </div>
+      <div class="creator-card">
+        <img src="images/lauren.jpg" alt="Lauren">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">LAUREN</div>
+          <div class="creator-card-meta">Lead Creator · FML.</div>
+        </div>
+      </div>
+      <div class="creator-card">
+        <img src="images/teigen.jpg" alt="Teigan">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">TEIGAN</div>
+          <div class="creator-card-meta">Recurring Character · @teiganlucas_</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Creator Portraits — Secondary</span>
+    <div class="creator-photo-grid">
+      <div class="creator-card">
+        <img src="images/katie2.jpg" alt="Katie Alt">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">KATIE</div>
+          <div class="creator-card-meta">Alt Portrait</div>
+        </div>
+      </div>
+      <div class="creator-card">
+        <img src="images/lauren2.jpg" alt="Lauren Alt">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">LAUREN</div>
+          <div class="creator-card-meta">Alt Portrait</div>
+        </div>
+      </div>
+      <div class="creator-card">
+        <img src="images/teigen2.jpg" alt="Teigan Alt">
+        <div class="creator-card-overlay">
+          <div class="creator-card-name">TEIGAN</div>
+          <div class="creator-card-meta">Alt Portrait</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-group">
+    <span class="comp-group-label">Info Cards</span>
+    <div class="grid-3">
+      <div class="info-card">
+        <div class="info-card-title" style="color:var(--primary)">The Format</div>
+        <div class="info-card-body">SNL × The Office. Scripted comedy shot as a single-camera mockumentary. Real locations, natural light, candid energy.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title" style="color:var(--secondary)">The Platform</div>
+        <div class="info-card-body">OFTV — OnlyFans' free, safe-for-work streaming platform. Comedy that lives natively in creator culture.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Production</div>
+        <div class="info-card-body">Diversity Pictures. Four episodes, Season One. Cinematic full-bleed image areas with dark gradient overlays.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<hr class="rule"/>
+
+<!-- ── EPISODE TILES ── -->
+<div class="section">
+  <span class="label">05 · Episode Identity</span>
+  <div class="section-title">Season One</div>
+  <div class="grid-4">
+    <div class="ep-tile">
+      <div class="ep-tile-header" style="height:170px;">
+        <img src="images/Episode 1 studio scene with character.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.75);">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,18,.92) 0%,rgba(255,45,126,.18) 100%)"></div>
+        <div class="ep-num" style="color:#FF2D7E">01</div>
+        <span class="ep-label" style="color:var(--ep1);position:relative;z-index:1">The Collab</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-title">The Collab</div>
+        <div class="ep-sub">A chaotic TV studio launch. A show falling apart as it goes to air.</div>
+        <div style="margin-top:12px"><span class="badge badge-primary">Recording Studio</span></div>
+      </div>
+    </div>
+    <div class="ep-tile">
+      <div class="ep-tile-header" style="height:170px;">
+        <img src="images/Episode 2 psychiatric ward all character.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.75);">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,18,.92) 0%,rgba(43,200,232,.15) 100%)"></div>
+        <div class="ep-num" style="color:#2BC8E8">02</div>
+        <span class="ep-label" style="color:var(--ep2);position:relative;z-index:1">The Intervention</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-title">The Intervention</div>
+        <div class="ep-sub">A psychiatric ward. Clean, white, clinical. People lost without technology.</div>
+        <div style="margin-top:12px"><span class="badge badge-secondary">Private Retreat</span></div>
+      </div>
+    </div>
+    <div class="ep-tile">
+      <div class="ep-tile-header" style="height:170px;">
+        <img src="images/Episode 3 Garage Poker scene all character.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.75);">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,18,.92) 0%,rgba(255,144,32,.15) 100%)"></div>
+        <div class="ep-num" style="color:#FF9020">03</div>
+        <span class="ep-label" style="color:var(--ep3);position:relative;z-index:1">The Side Hustle</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-title">The Side Hustle</div>
+        <div class="ep-sub">A grubby garage. Moody, warm, low-light. Fragile male egos. Leads in drag.</div>
+        <div style="margin-top:12px"><span class="badge badge-ep3">Garage Poker Night</span></div>
+      </div>
+    </div>
+    <div class="ep-tile">
+      <div class="ep-tile-header" style="height:170px;">
+        <img src="images/Episode 4 PR office character scene.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.75);">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,18,.92) 0%,rgba(139,92,246,.15) 100%)"></div>
+        <div class="ep-num" style="color:#8B5CF6">04</div>
+        <span class="ep-label" style="color:var(--ep4);position:relative;z-index:1">The Brand Deal</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-title">The Brand Deal</div>
+        <div class="ep-sub">A PR crisis office. Glossy, corporate, ring-lit. Manufactured sincerity.</div>
+        <div style="margin-top:12px"><span class="badge badge-ep4">PR Agency Office</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<hr class="rule"/>
+
+<!-- ── WORDMARKS ── -->
+<div class="section">
+  <span class="label">06 · Wordmarks · Lockups</span>
+  <div class="section-title">Name Treatments</div>
+  <div class="grid-3">
+    <div class="wm-tile">
+      <div class="wm-tag">Standard Lockup</div>
+      <div class="wm-lockup">
+        <div class="wm-main">FML<span class="wm-dot">.</span></div>
+      </div>
+      <div class="wm-note">Primary logo. "FML" in white, period in hot magenta #FF2D7E. Bebas Neue. Use on dark backgrounds only.</div>
+    </div>
+    <div class="wm-tile">
+      <div class="wm-tag">Series Lockup</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div class="wm-main" style="font-size:28px;letter-spacing:3px">FML<span class="wm-dot">.</span></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--secondary)">An OFTV Original Series</div>
+      </div>
+      <div class="wm-note">For cover and title slides. Logo stacked with series attribution in electric blue below.</div>
+    </div>
+    <div class="wm-tile">
+      <div class="wm-tag">Sign-off Treatment</div>
+      <div style="font-family:var(--display);font-size:28px;color:var(--primary);letter-spacing:1px;line-height:1">…fuck my life<span style="color:var(--text)">.</span></div>
+      <div class="wm-note">Recurring motif across the deck. Magenta full-stop replaced with white to show the period beat. Used as a closing line on every episode scene page.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- ── PHOTOGRAPHY ── -->
+<div class="section">
+  <span class="label">07 · Photography</span>
+  <div class="section-title">Image Assets</div>
+
+  <span class="label" style="display:block;margin-bottom:16px">Episode Character Scenes</span>
+  <div class="photo-asset-grid" style="margin-bottom:40px">
+    <div class="photo-asset">
+      <img src="images/Episode 1 studio scene with character.jpg" alt="EP01 — The Collab">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title" style="color:var(--ep1)">THE COLLAB</div>
+        <div class="photo-asset-sub">Episode 01 · Recording Studio · ~22 min</div>
+      </div>
+    </div>
+    <div class="photo-asset">
+      <img src="images/Episode 2 psychiatric ward all character.jpg" alt="EP02 — The Intervention">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title" style="color:var(--ep2)">THE INTERVENTION</div>
+        <div class="photo-asset-sub">Episode 02 · Private Retreat · ~24 min</div>
+      </div>
+    </div>
+    <div class="photo-asset">
+      <img src="images/Episode 3 Garage Poker scene all character.jpg" alt="EP03 — The Side Hustle">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title" style="color:var(--ep3)">THE SIDE HUSTLE</div>
+        <div class="photo-asset-sub">Episode 03 · Garage Poker Night · ~21 min</div>
+      </div>
+    </div>
+    <div class="photo-asset">
+      <img src="images/Episode 4 PR office character scene.jpg" alt="EP04 — The Brand Deal">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title" style="color:var(--ep4)">THE BRAND DEAL</div>
+        <div class="photo-asset-sub">Episode 04 · PR Agency Office · ~23 min</div>
+      </div>
+    </div>
+  </div>
+
+  <span class="label" style="display:block;margin-bottom:16px">Location Shots</span>
+  <div class="photo-asset-grid cols-3" style="margin-bottom:40px">
+    <div class="photo-asset">
+      <img src="images/Episode 1 Studio scene.jpg" alt="Recording Studio">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title">RECORDING STUDIO</div>
+        <div class="photo-asset-sub">Episode 01 · Location</div>
+      </div>
+    </div>
+    <div class="photo-asset">
+      <img src="images/Epsisode 2 psychiatric ward Room.jpg" alt="Private Retreat">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title">PRIVATE RETREAT</div>
+        <div class="photo-asset-sub">Episode 02 · Location</div>
+      </div>
+    </div>
+    <div class="photo-asset">
+      <img src="images/Episode 4 PR office.jpg" alt="PR Office">
+      <div class="photo-asset-info">
+        <div class="photo-asset-title">PR AGENCY OFFICE</div>
+        <div class="photo-asset-sub">Episode 04 · Location</div>
+      </div>
+    </div>
+  </div>
+
+  <span class="label" style="display:block;margin-bottom:16px">Creator Portraits — Full Spread</span>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+    <div class="creator-card"><img src="images/katie.jpg" alt="Katie Primary"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">KATIE</div><div class="creator-card-meta">Primary</div></div></div>
+    <div class="creator-card"><img src="images/katie2.jpg" alt="Katie Alt"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">KATIE</div><div class="creator-card-meta">Alt</div></div></div>
+    <div class="creator-card"><img src="images/lauren.jpg" alt="Lauren Primary"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">LAUREN</div><div class="creator-card-meta">Primary</div></div></div>
+    <div class="creator-card"><img src="images/lauren2.jpg" alt="Lauren Alt"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">LAUREN</div><div class="creator-card-meta">Alt</div></div></div>
+    <div class="creator-card"><img src="images/teigen.jpg" alt="Teigan Primary"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">TEIGAN</div><div class="creator-card-meta">Primary</div></div></div>
+    <div class="creator-card"><img src="images/teigen2.jpg" alt="Teigan Alt"><div class="creator-card-overlay"><div class="creator-card-name" style="font-size:16px">TEIGAN</div><div class="creator-card-meta">Alt</div></div></div>
+  </div>
+</div>
+
+<!-- ── SIGN-OFF ── -->
+<div class="signoff">
+  <div class="signoff-text">…fuck my life.</div>
+  <div class="signoff-meta">FML. Design System &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; design/design-system.html</div>
+</div>
+
+</body>
+</html>
